@@ -1,0 +1,4 @@
+fileignoreconfig:
+- filename: sec_files/file3
+  checksum: 41b7916bd3af29773e6d877c32d4ada8af6bc39313cbc0a62b00e168599e38a4
+
