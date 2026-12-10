@@ -37,7 +37,7 @@ pipeline {
 
 			steps {
 				withSonarQubeEnv('sonarqube') {
-				  sh"mvn sonar:sonar \
+				  sh "mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
 					 -Dsonar.projectKey=numeric-application \
 				  	 -Dsonar.projectName='numeric-application' \
 				  	 -Dsonar.host.url=http://192.168.229.131:9000 "
