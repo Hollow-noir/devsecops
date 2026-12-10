@@ -33,6 +33,13 @@ pipeline {
 				}
 			}
 		}
+		stage('sonarQube - SAST') {
+
+			steps {
+				sh"mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=numeric-application -Dsonar.projectName='numeric-application' -Dsonar.host.url=http://192.168.229.131:9000 Dsonar.token=sqp_2e2cb674a8704ce665db364d6d82f7a99f65d416"
+				}			
+			}
+
 
 		stage('docker build and push') {
 
