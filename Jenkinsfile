@@ -33,6 +33,17 @@ pipeline {
 				}
 			}
 		}
+		stage('Vulnerability Scan - Docker ') {
+			steps {
+			   sh "mvn dependency-check:check"
+			}
+			post {
+				always {
+					dependencyCheckPublisher pattern: 'target/dependency-check-report.xml'
+
+				}
+			}
+		}
 		stage('sonarQube - SAST') {
 
 			steps {
@@ -56,7 +67,6 @@ pipeline {
 
 			steps {
 				withDockerRegistry([credentialsId: "docker-hub", url: ""]) {
-				sh 'printenv'
 				sh 'sudo docker build -t hollownoir/numeric-app:""$GIT_COMMIT"" .'
 				sh 'docker push hollownoir/numeric-app:""$GIT_COMMIT""'
 				}			
