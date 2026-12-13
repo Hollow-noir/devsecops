@@ -22,13 +22,13 @@ pipeline {
 
 			} 
 		}
-		stage('Vulnerability Scan - Docker ') {
-			steps {
-				withCredentials([string(credentialsId: 'nvd-api-key', variable: 'NVD_API_KEY')]) {
-            		sh 'mvn dependency-check:check -DnvdApiKey=$NVD_API_KEY'
-				}			
-			}
-		}
+		// stage('Vulnerability Scan - Docker ') {
+		// 	steps {
+		// 		withCredentials([string(credentialsId: 'nvd-api-key', variable: 'NVD_API_KEY')]) {
+        //     		sh 'mvn dependency-check:check -DnvdApiKey=$NVD_API_KEY'
+		// 		}			
+		// 	}
+		// }
 		stage('sonarQube - SAST') {
 
 			steps {
@@ -50,8 +50,9 @@ pipeline {
 		stage('Vulnerability Scan - Docker') {
        		steps {
                parallel(
-        			"Dependency Scan": {
-        				sh "mvn dependency-check:check"
+					withCredentials([string(credentialsId: 'nvd-api-key', variable: 'NVD_API_KEY')]) {
+            			sh 'mvn dependency-check:check -DnvdApiKey=$NVD_API_KEY'
+						
 					},
 					"Trivy Scan":{
 						sh "bash trivy-docker-image-scan.sh"
