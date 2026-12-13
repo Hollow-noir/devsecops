@@ -56,7 +56,7 @@ pipeline {
 						}
 					},
 					"Trivy Scan": {
-						sh "trivy-docker-image-scan.sh"
+						sh "./trivy-docker-image-scan.sh"
 					}
 				)
 			}
