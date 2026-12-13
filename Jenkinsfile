@@ -50,16 +50,17 @@ pipeline {
 		stage('Vulnerability Scan - Docker') {
        		steps {
                parallel(
-					withCredentials([string(credentialsId: 'nvd-api-key', variable: 'NVD_API_KEY')]) {
-            			sh 'mvn dependency-check:check -DnvdApiKey=$NVD_API_KEY'
-						
+					"Dependency Scan": {
+						withCredentials([string(credentialsId: 'nvd-api-key', variable: 'NVD_API_KEY')]) {
+							sh 'mvn dependency-check:check -DnvdApiKey=$NVD_API_KEY'
+						}
 					},
-					"Trivy Scan":{
+					"Trivy Scan": {
 						sh "bash trivy-docker-image-scan.sh"
+					}
+				)
 			}
-		)
-	}
-}
+		}
 		stage('docker build and push') {
 
 			steps {
