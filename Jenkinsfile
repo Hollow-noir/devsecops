@@ -37,6 +37,7 @@ pipeline {
 			steps {
 				withCredentials([string(credentialsId: 'nvd-api-key', variable: 'NVD_API_KEY')]) {
             		sh 'mvn dependency-check:check -DnvdApiKey=$NVD_API_KEY'
+				}			
 			}
 			post {
 				always {
