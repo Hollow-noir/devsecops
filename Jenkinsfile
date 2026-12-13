@@ -14,12 +14,6 @@ pipeline {
 			steps {
 				sh "mvn test"
 		   }
-		  	post {
-			  always {
-				 junit 'target/surefire-reports/*.xml'
-				 jacoco execPattern: 'target/jacoco.exec'
-			  }
-            }
 		}
 
 		stage('Mutation Tests - PIT') {
@@ -27,23 +21,12 @@ pipeline {
 				sh "mvn org.pitest:pitest-maven:mutationCoverage"
 
 			} 
-			post {
-				always {
-					pitmutation mutationStatsFile:'**/target/pit-reports/**/mutations.xml'
-				}
-			}
 		}
 		stage('Vulnerability Scan - Docker ') {
 			steps {
 				withCredentials([string(credentialsId: 'nvd-api-key', variable: 'NVD_API_KEY')]) {
             		sh 'mvn dependency-check:check -DnvdApiKey=$NVD_API_KEY'
 				}			
-			}
-			post {
-				always {
-					dependencyCheckPublisher pattern: 'target/dependency-check-report.xml'
-
-				}
 			}
 		}
 		stage('sonarQube - SAST') {
@@ -84,6 +67,14 @@ pipeline {
 			}
 		}
 	}
+ 	post { 
+        always { 
+            junit 'target/surefire-reports/*.xml'
+			jacoco execPattern: 'target/jacoco.exec'
+			pitmutation mutationStatsFile:'**/target/pit-reports/**/mutations.xml'
+			dependencyCheckPublisher pattern: 'target/dependency-check-report.xml'
+        }
+   	 }
 }
 
 
