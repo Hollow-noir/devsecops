@@ -26,7 +26,7 @@ pipeline {
 			steps {
 				sh "mvn org.pitest:pitest-maven:mutationCoverage"
 
-			}
+			} 
 			post {
 				always {
 					pitmutation mutationStatsFile:'**/target/pit-reports/**/mutations.xml'
@@ -35,7 +35,8 @@ pipeline {
 		}
 		stage('Vulnerability Scan - Docker ') {
 			steps {
-			   sh "mvn dependency-check:check"
+				withCredentials([string(credentialsId: 'nvd-api-key', variable: 'NVD_API_KEY')]) {
+            		sh 'mvn dependency-check:check -DnvdApiKey=$NVD_API_KEY'
 			}
 			post {
 				always {
