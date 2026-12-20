@@ -1,7 +1,14 @@
 //testing
 pipeline {
 	agent any
-	
+	environment {
+        deploymentName = "devsecops"
+		containerName = "devsecops-container"
+		serviceName = "devsecops-svc"
+		imageName = "hollownoir/numeric-app:${GIT_COMMIT}"
+		applicationURL="http://192.168.229.131:8080/"
+		applicationURI="/increment/99"		
+	}
 	stages {
 		stage('Build Artifact - Maven') {
 			steps {
@@ -82,12 +89,29 @@ pipeline {
 				// )
 			}
 		}
-		stage('kubernetes deployment- Dev') {
+		// stage('kubernetes deployment- Dev') {
+		// 	steps {
+		// 		withKubeConfig([credentialsId: 'kubeconfig']) {
+		// 			sh "sed -i 's#replace#hollownoir/numeric-app:${GIT_COMMIT}#g' k8s_deployment_service.yaml"
+		// 			sh "kubectl apply -f k8s_deployment_service.yaml"
+		// 		}
+		// 	}
+		// }
+		stage("k8s deployment - Dev") {
 			steps {
-				withKubeConfig([credentialsId: 'kubeconfig']) {
-					sh "sed -i 's#replace#hollownoir/numeric-app:${GIT_COMMIT}#g' k8s_deployment_service.yaml"
-					sh "kubectl apply -f k8s_deployment_service.yaml"
-				}
+				parallel(
+					"Deployment": {
+						withKubeConfig([credentialsId: 'kubeconfig']) {
+							sh "sed -i 's#replace#hollownoir/numeric-app:${GIT_COMMIT}#g' k8s_deployment_service.yaml"
+							sh "kubectl apply -f k8s_deployment_service.yaml"
+						}
+					},
+					"Rollout Status": {
+						withKubeConfig([credentialsId: 'kubeconfig']) {
+							sh "bash k8s-deployment-rollout-status.sh"
+						}
+					}
+				)
 			}
 		}
 	}
