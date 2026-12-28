@@ -6,7 +6,7 @@ pipeline {
 		containerName = "devsecops-container"
 		serviceName = "devsecops-svc"
 		imageName = "hollownoir/numeric-app:${GIT_COMMIT}"
-		applicationURL="http://192.168.229.131:8080/"
+		applicationURL="http://192.168.229.131"
 		applicationURI="/increment/99"		
 	}
 	stages {
