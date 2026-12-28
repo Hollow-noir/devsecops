@@ -107,7 +107,6 @@ pipeline {
 				)
 			}
 		}
-	}
 		stage('Integration Tests - DEV') {
 			steps {
 				script {
@@ -126,7 +125,8 @@ pipeline {
 				}
 			}
 		}
- 	post { 
+	}
+	post { 
         always { 
             junit 'target/surefire-reports/*.xml'
 			jacoco execPattern: 'target/jacoco.exec'
