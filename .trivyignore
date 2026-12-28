@@ -1,0 +1,3 @@
+# Accepted 2026-12-28: needs Spring 6 (Java 17).
+# The app does not use Spring's Java-deserialization remoting.
+CVE-2016-1000027
